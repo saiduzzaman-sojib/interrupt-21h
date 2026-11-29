@@ -21,9 +21,9 @@ division:
 
 print:
     pop dx
-    add dl, '0'
-    mov ah, 2
-    int 21h
+    add dl, '0' ;dl + dh = dx (value stroed in dl)
+    mov ah, 2 
+    int 21h;
     loop print
 
 exit:
