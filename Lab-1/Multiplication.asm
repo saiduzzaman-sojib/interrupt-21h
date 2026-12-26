@@ -20,39 +20,39 @@ main proc
     mov ah,9
     lea dx,multiplicand
     int 21h
-    
+
     mov ah,1 
     int 21h
-    sub al,30h ;convert ASCII to numeric decimal value
-    mov bl,al ;Multiplicand saved in BL
+    sub al,30h
+    mov bl,al
 
     ;multiplier user input 
     mov ah,9
     lea dx,multiplier
     int 21h
-    
+
     mov ah,1 
     int 21h
-    sub al,30h ;convert ASCII to numeric decimal value
-    mov bh,al ;Multiplier saved in BH
+    sub al,30h
+    mov bh,al
 
     ;Multiplication 
     mov al,bl
-    mul bh ;Multiplies AL (Multiplicand) by BH (Multiplier), result stored in AX
-    mov bl,al ;Store low-byte product in BL
+    mul bh
 
     ;Print Product
     lea dx,product
     mov ah,9
     int 21h
-   
-    mov dl,bl
-    add dl,'0' ;convert numeric back to ASCII character
+
+    mov dl,al
+    add dl,'0'
     mov ah,2
     int 21h
 
     ;Exit Program
     mov ah,4ch
     int 21h
+
 main endp
 end main
